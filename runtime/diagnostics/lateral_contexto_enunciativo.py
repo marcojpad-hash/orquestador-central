@@ -221,7 +221,7 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
             "Las citas y atribuciones se conservan como declaradas en el input; no se verifica quién pronunció realmente el contenido.",
         ],
     }
-}
+
 
 def attach_context(blocks: list[dict[str, Any]], report: dict[str, Any]) -> list[dict[str, Any]]:
     """Attach traceable references to sibling controls without changing their decisions."""
