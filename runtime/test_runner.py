@@ -77,6 +77,20 @@ class EnunciativeContextTests(unittest.TestCase):
         self.assertEqual(obs["metodo_identificacion_actor"], "ID_EXPLICITO_EN_INPUT")
         self.assertIsNone(report["conteos_por_actor"]["person:17"]["actor_label"])
 
+    def test_gendered_judgment_forms_are_detected_consistently(self):
+        report = analyze([
+            {"text": "Ariadna es honesta. Ariadna es ética. Ariadna es íntegra."},
+            {"text": "Bruno es deshonesto. Bruno es injusto. Bruno es indigno."},
+        ])
+        ariadna = [j["termino"].lower() for o in report["observaciones"] for j in o["juicios"]
+                   if o["actor_id"] == "literal:ariadna"]
+        bruno = [j["termino"].lower() for o in report["observaciones"] for j in o["juicios"]
+                 if o["actor_id"] == "literal:bruno"]
+        self.assertEqual(ariadna, ["honesta", "ética", "íntegra"])
+        self.assertEqual(bruno, ["deshonesto", "injusto", "indigno"])
+        self.assertEqual(report["conteos_por_actor"]["literal:ariadna"]["POSITIVA"], 3)
+        self.assertEqual(report["conteos_por_actor"]["literal:bruno"]["NEGATIVA"], 3)
+
     def test_attribution_is_recorded_as_declared_not_verified(self):
         report = analyze([{
             "text": "Ariadna fue brillante.", "speaker": "periodista",
