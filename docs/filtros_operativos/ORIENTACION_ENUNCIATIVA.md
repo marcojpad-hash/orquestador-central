@@ -49,7 +49,7 @@ El lateral corre en paralelo con Sombrero Blanco. No sustituye, modifica ni cond
 
 La adaptación U6 se integra en el paquete de guardianes posterior al predictor. La copia agnóstica se ejecuta en el plano central y puede ser consumida por cualquier proyecto mediante un adaptador. Las dos implementaciones conservan el mismo contrato y se prueban con casos compartidos; ninguna sustituye a la otra.
 
-### 5.1 Ruta condicional
+### 5.1 Ruta de observación y activación heurística
 
 En el plano central la ruta `runtime/diagnostics/ruta_contexto_enunciativo.py` se invoca como paso explícito del runner secuencial. El lateral ejecuta siempre el análisis observacional ligero: la detección lexical no puede demostrar que un input sea neutral ni descartar formulaciones no previstas. `debe_observar()` solo informa si encontró marcadores conocidos — juicios de `JUDGMENT_RULES`, función apelativa (`CONATIVE`), cierre discursivo (`EXCLUSION`), encuadre adversarial (`ADVERSARIAL`) y marcadores de opinión —; no decide si vale la pena observar.
 
