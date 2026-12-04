@@ -120,8 +120,8 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
         origin = str(record.get("origin") or "INPUT")
         speaker = str(record.get("speaker") or "NO_IDENTIFICADO_EN_INPUT")
         attributed_to = record.get("attributed_to")
-        explicit_actor_id = record.get("actor_id")
-        explicit_actor_label = record.get("actor_label")
+        explicit_actor_id = str(record.get("actor_id") or "").strip() or None
+        explicit_actor_label = str(record.get("actor_label") or "").strip() or None
         cursor = 0
         for sentence in SENTENCE_SPLIT.split(text):
             sentence = sentence.strip()
@@ -140,8 +140,10 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
                         "polaridad": _polarity(term),
                         "traza": {"inicio": sentence_start + match.start(), "fin": sentence_start + match.end()},
                     })
-            actor = str(explicit_actor_label) if explicit_actor_id and explicit_actor_label else _subject(sentence)
-            actor_id = str(explicit_actor_id) if explicit_actor_id else (f"literal:{actor.casefold()}" if actor else None)
+            # Un ID explícito sin etiqueta no debe heredar el sujeto heurístico
+            # de una oración: eso podría asociar el ID a otra persona o entidad.
+            actor = explicit_actor_label if explicit_actor_id else _subject(sentence)
+            actor_id = explicit_actor_id or (f"literal:{actor.casefold()}" if actor else None)
             polarity = _polarity(sentence) if judgments else "NO_CLASIFICADA"
             if actor_id and judgments and polarity in ("POSITIVA", "NEGATIVA", "MIXTA"):
                 bucket = actor_counts[actor_id]
