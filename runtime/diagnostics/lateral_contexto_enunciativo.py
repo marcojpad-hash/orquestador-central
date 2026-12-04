@@ -29,8 +29,8 @@ JUDGMENT_RULES = {
 POSITIVE_RE = re.compile(
     r"\b(hermos[oa]s?|bell[oa]s?|elegante[s]?|brillante[s]?|excelente[s]?|"
     r"buen[oa]s?|admirable[s]?|honest[oa]s?|just[oa]s?|étic[oa]s?|superior(?:es)?|"
-    r"notable[s]?|sobresaliente[s]?|impecable[s]?|deslumbrante[s]?|precioso[s]?|"
-    r"magnífic[oa]s?|extraordinari[oa]s?|íntegro[s]?)\b", re.I)
+    r"notable[s]?|sobresaliente[s]?|impecable[s]?|deslumbrante[s]?|precios[oa]s?|"
+    r"magnífic[oa]s?|extraordinari[oa]s?|íntegr[oa]s?)\b", re.I)
 NEGATIVE_RE = re.compile(
     r"\b(feo[s]?|fea[s]?|horrible[s]?|mediocre[s]?|mal[oa]s?|terrible[s]?|cruel(?:es)?|"
     r"corrupt[oa]s?|deshonest[oa]s?|injust[oa]s?|inmoral(?:es)?|inferior(?:es)?|"
