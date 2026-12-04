@@ -1,0 +1,39 @@
+{
+  "$schema": "https://github.com/marcojpad-hash/orquestador-central/blob/main/schemas/sequential-verifiable-v1.schema.json",
+  "_contract": "SEQUENTIAL-VERIFIABLE-v1",
+  "id": "contexto-enunciativo-001",
+  "project": "orquestador-central-contexto-enunciativo",
+  "version": "1.0",
+  "steps": [
+    {
+      "name": "observar-contexto-enunciativo",
+      "action": "python runtime/diagnostics/run_contexto_enunciativo.py --input examples/contexto_enunciativo.example.json --output artifacts/contexto_enunciativo.json",
+      "expected": "Reporte observacional de contexto enunciativo",
+      "verify": "python runtime/verify_contexto_enunciativo.py --path artifacts/contexto_enunciativo.json",
+      "retry_safe": true,
+      "preconditions": [
+        {
+          "kind": "exists",
+          "path": "examples/contexto_enunciativo.example.json"
+        }
+      ],
+      "postconditions": [
+        {
+          "kind": "exists",
+          "path": "artifacts/contexto_enunciativo.json"
+        },
+        {
+          "kind": "min_bytes",
+          "path": "artifacts/contexto_enunciativo.json",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "expected_output": {
+    "type": "file",
+    "path": "artifacts/contexto_enunciativo.json",
+    "min_count": 1,
+    "min_length": 1
+  }
+}
