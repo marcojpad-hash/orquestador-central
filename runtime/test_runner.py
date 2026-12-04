@@ -97,9 +97,13 @@ class EnunciativeContextTests(unittest.TestCase):
             result = json.loads(target.read_text(encoding="utf-8"))
             self.assertTrue(any(s["tipo"] == "ASIMETRIA_VALORATIVA_ENTRE_ACTORES" for s in result["senales"]))
             self.assertFalse(result["candados"]["can_decide_H"])
+            verifier = Path(__file__).resolve().parent / "verify_contexto_enunciativo.py"
+            checked = subprocess.run([sys.executable, str(verifier), "--path", str(target)],
+                                     capture_output=True, text=True, check=False)
+            self.assertEqual(checked.returncode, 0, checked.stderr)
 
-# Ruta condicional del lateral: la puerta se abre solo cuando el input trae
-# contenido enunciativo; con input neutro la ruta pasa en silencio (SIN_ACTIVACION).
+# La ruta analiza también cuando no encuentra marcadores conocidos:
+# ese estado describe cobertura lexical, nunca neutralidad.
 class ContextoEnunciativoRutaTests(unittest.TestCase):
     def setUp(self):
         sys.path.insert(0, str(Path(__file__).resolve().parent / "diagnostics"))
