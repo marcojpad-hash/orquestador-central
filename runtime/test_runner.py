@@ -67,6 +67,16 @@ class EnunciativeContextTests(unittest.TestCase):
         self.assertIn("person:17", report["conteos_por_actor"])
         self.assertEqual(report["conteos_por_actor"]["person:17"]["POSITIVA"], 2)
 
+    def test_explicit_actor_id_without_label_does_not_inherit_sentence_subject(self):
+        report = analyze([
+            {"text": "La gestión fue brillante.", "actor_id": "person:17"},
+        ])
+        obs = report["observaciones"][0]
+        self.assertEqual(obs["actor_id"], "person:17")
+        self.assertIsNone(obs["actor_mencionado"])
+        self.assertEqual(obs["metodo_identificacion_actor"], "ID_EXPLICITO_EN_INPUT")
+        self.assertIsNone(report["conteos_por_actor"]["person:17"]["actor_label"])
+
     def test_attribution_is_recorded_as_declared_not_verified(self):
         report = analyze([{
             "text": "Ariadna fue brillante.", "speaker": "periodista",
