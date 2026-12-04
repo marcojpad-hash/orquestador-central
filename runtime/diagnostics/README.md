@@ -20,3 +20,14 @@ La salida conserva procedencia, offsets y fragmentos; clasifica marcadores conoc
 El runner secuencial ejecuta únicamente los pasos declarados en el contrato de cada flujo. Para integrarlo en un flujo, agrega explícitamente un paso que invoque `ruta_contexto_enunciativo.py` (entrada de texto y opción `--out`) o `run_contexto_enunciativo.py` (entrada JSON con `records` y opción `--output`). La existencia del adaptador no implica cableado automático en todos los proyectos.
 
 Para conteos comparativos robustos, proporciona `actor_id` y `actor_label` en cada registro. Sin esos campos, solo se cuentan sujetos nominales simples extraídos heurísticamente; no se resuelven alias, pronombres ni correferencias. Las atribuciones se registran como declaradas en el input, no como identidades verificadas.
+
+
+## Ejecución verificable con el runner secuencial
+
+Contrato de ejemplo listo para ejecutar:
+
+```bash
+python runtime/sequential_runner.py --input examples/sequential-contexto-enunciativo.example.json
+```
+
+El paso invoca el adaptador JSON y verifica estructura, tipos y candados del reporte con `runtime/verify_contexto_enunciativo.py`. El runner genérico no activa guardianes por descubrimiento automático: cada flujo debe declarar el paso en su contrato.
