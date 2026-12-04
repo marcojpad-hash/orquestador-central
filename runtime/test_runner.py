@@ -42,6 +42,41 @@ class EnunciativeContextTests(unittest.TestCase):
         self.assertEqual(attached[0]["bandera"], "LIMPIO")
         self.assertNotIn("contexto_lateral_enunciativo", attached[0].get("detalle", {}))
 
+    def test_active_context_is_attached_without_mutating_sibling_decisions(self):
+        report = analyze([{"text": "Ariadna es brillante. Ariadna es admirable.", "origin": "input"}])
+        blocks = [{"guardian": "SHERLOCK_RIGOR", "bandera": "LIMPIO", "salida": {"ok": True}}]
+        before = json.loads(json.dumps(blocks))
+        attached = attach_context(blocks, report)
+        self.assertEqual(attached[0]["bandera"], before[0]["bandera"])
+        self.assertEqual(attached[0]["salida"], before[0]["salida"])
+        self.assertTrue(attached[0]["detalle"]["contexto_lateral_enunciativo"]["no_modifica_bandera_ni_salida"])
+
+    def test_actor_counts_require_explicit_or_conservative_subject_identity(self):
+        report = analyze([
+            {"text": "Ariadna es brillante. Ariadna es admirable.", "origin": "a"},
+            {"text": "La política de Ariadna fue terrible. La política de Ariadna fue mediocre.", "origin": "b"},
+        ])
+        self.assertIn("literal:ariadna", report["conteos_por_actor"])
+        self.assertNotIn("literal:la política de Ariadna", report["conteos_por_actor"])
+
+    def test_explicit_actor_id_unifies_declared_aliases(self):
+        report = analyze([
+            {"text": "La gestión fue brillante.", "actor_id": "person:17", "actor_label": "Ariadna"},
+            {"text": "Su trayectoria fue admirable.", "actor_id": "person:17", "actor_label": "Ariadna"},
+        ])
+        self.assertIn("person:17", report["conteos_por_actor"])
+        self.assertEqual(report["conteos_por_actor"]["person:17"]["POSITIVA"], 2)
+
+    def test_attribution_is_recorded_as_declared_not_verified(self):
+        report = analyze([{
+            "text": "Ariadna fue brillante.", "speaker": "periodista",
+            "attributed_to": "testigo citado", "origin": "nota"
+        }])
+        obs = report["observaciones"][0]
+        self.assertEqual(obs["enunciador"], "periodista")
+        self.assertEqual(obs["atribuido_a"], "testigo citado")
+        self.assertEqual(obs["estado_atribucion"], "DECLARADA_EN_INPUT")
+
     def test_cli_adapter_writes_observational_report(self):
         import json
         import subprocess
@@ -84,7 +119,7 @@ class ContextoEnunciativoRutaTests(unittest.TestCase):
     def test_puerta_silencio_con_input_neutro(self):
         activa, motivo = self.debe_observar("El agua hierve a 100 grados Celsius a nivel del mar. La fotosíntesis ocurre en los cloroplastos.")
         self.assertFalse(activa)
-        self.assertIn("neutro", motivo)
+        self.assertIn("neutralidad_no_demostrada", motivo)
 
     def _run_adapter(self, text):
         tmp = Path(tempfile.mkdtemp())
@@ -103,8 +138,10 @@ class ContextoEnunciativoRutaTests(unittest.TestCase):
 
     def test_ruta_pasa_en_silencio_cuando_neutro(self):
         rep = self._run_adapter("El volcán Paricutín nació en 1943 en Michoacán.")
-        self.assertEqual(rep["estado"], "SIN_ACTIVACION")
-        self.assertEqual(rep["observaciones"], [])
+        self.assertEqual(rep["estado"], "SIN_MARCADORES_CONOCIDOS")
+        self.assertTrue(rep["cobertura_detector"]["analisis_ejecutado"])
+        self.assertFalse(rep["cobertura_detector"]["ausencia_de_marcadores_demuestra_neutralidad"])
+        self.assertTrue(rep["observaciones"])
 
     def test_ruta_no_decide_ni_veta(self):
         rep = self._run_adapter("Ese funcionario es un corrupto deshonesto; su gestión fue terrible.")
