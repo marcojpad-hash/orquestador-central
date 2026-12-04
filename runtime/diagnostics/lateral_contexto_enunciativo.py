@@ -15,9 +15,9 @@ WRITES_PREDICTION = False
 CHANGES_INPUT = False
 
 JUDGMENT_RULES = {
-    "ESTETICO": (r"\b(hermos[oa]s?|bell[oa]s?|fe[oa]s?|elegante[s]?|horrible[s]?|precioso[s]?|espantoso[s]?|deslumbrante[s]?|impecable[s]?)\b", "POSITIVA_NEGATIVA"),
-    "VALORATIVO": (r"\b(brillante[s]?|excelente[s]?|mediocre[s]?|bueno[s]?|malo[s]?|admirable[s]?|terrible[s]?|superior|inferior|notable[s]?|sobresaliente[s]?|pésimo[s]?|magnífico[s]?|lamentable[s]?|deficiente[s]?|extraordinario[s]?)\b", "POSITIVA_NEGATIVA"),
-    "MORAL": (r"\b(cruel(?:es)?|honesto[s]?|deshonesto[s]?|corrupt[oa]s?|just[oa]s?|injust[oa]s?|ético[s]?|inmoral(?:es)?|traidor(?:es)?|íntegro[s]?|abusivo[s]?|decente[s]?|indigno[s]?)\b", "POSITIVA_NEGATIVA"),
+    "ESTETICO": (r"\b(hermos[oa]s?|bell[oa]s?|fe[oa]s?|elegante[s]?|horrible[s]?|precios[oa]s?|espantos[oa]s?|deslumbrante[s]?|impecable[s]?)\b", "POSITIVA_NEGATIVA"),
+    "VALORATIVO": (r"\b(brillante[s]?|excelente[s]?|mediocre[s]?|buen[oa]s?|mal[oa]s?|admirable[s]?|terrible[s]?|superior(?:es)?|inferior(?:es)?|notable[s]?|sobresaliente[s]?|pésim[oa]s?|magnífic[oa]s?|lamentable[s]?|deficiente[s]?|extraordinari[oa]s?)\b", "POSITIVA_NEGATIVA"),
+    "MORAL": (r"\b(cruel(?:es)?|honest[oa]s?|deshonest[oa]s?|corrupt[oa]s?|just[oa]s?|injust[oa]s?|étic[oa]s?|inmoral(?:es)?|traidor(?:es)?|íntegr[oa]s?|abusiv[oa]s?|decente[s]?|indign[oa]s?)\b", "POSITIVA_NEGATIVA"),
     "PREDICTIVO": (r"\b(seguramente|probablemente|sin duda|va[n]? a|será[n]?|terminará[n]?|provocará[n]?|conseguirá[n]?|destruirá[n]?|acabará[n]?|resultará[n]?)\b", "PROYECCION"),
     "ESPECULATIVO": (r"\b(quizá[s]?|tal vez|acaso|podría[n]?|posiblemente|supongo|imagino|parece que|aparentemente|presuntamente)\b", "POSIBILIDAD"),
     "NORMATIVO": (r"\b(debe[n]?|debería[n]?|tiene[n]? que|tendría[n]? que|hay que|es necesario|es obligatorio|se requiere)\b", "DEBER"),
