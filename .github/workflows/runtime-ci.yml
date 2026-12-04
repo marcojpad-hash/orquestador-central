@@ -40,6 +40,8 @@ jobs:
           python runtime/validate_frontmatter.py /tmp/archetype-demo.md
       - name: End-to-end sequential execution
         run: python runtime/sequential_runner.py --input examples/sequential-verifiable-v1.example.json --timeout 30
+      - name: End-to-end enunciative-context contract
+        run: python runtime/sequential_runner.py --input examples/sequential-contexto-enunciativo.example.json --timeout 30
       - name: Upload run evidence
         if: always()
         uses: actions/upload-artifact@v4

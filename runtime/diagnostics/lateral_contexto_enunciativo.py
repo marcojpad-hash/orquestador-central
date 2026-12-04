@@ -15,56 +15,56 @@ WRITES_PREDICTION = False
 CHANGES_INPUT = False
 
 JUDGMENT_RULES = {
-    "ESTETICO": (r"\b(hermos[oa]s?|bell[oa]s?|fe[oa]s?|elegante[s]?|horrible[s]?)\b", "POSITIVA_NEGATIVA"),
-    "VALORATIVO": (r"\b(brillante[s]?|excelente[s]?|mediocre[s]?|bueno[s]?|malo[s]?|admirable[s]?|terrible[s]?|superior|inferior)\b", "POSITIVA_NEGATIVA"),
-    "MORAL": (r"\b(cruel(?:es)?|honesto[s]?|deshonesto[s]?|corrupt[oa]s?|just[oa]s?|injust[oa]s?|ético[s]?|inmoral(?:es)?|traidor(?:es)?)\b", "POSITIVA_NEGATIVA"),
-    "PREDICTIVO": (r"\b(seguramente|probablemente|sin duda|va[n]? a|será[n]?|terminará[n]?|provocará[n]?|conseguirá[n]?|destruirá[n]?)\b", "PROYECCION"),
-    "ESPECULATIVO": (r"\b(quizá[s]?|tal vez|acaso|podría[n]?|posiblemente|supongo|imagino|parece que)\b", "POSIBILIDAD"),
-    "NORMATIVO": (r"\b(debe[n]?|debería[n]?|tiene[n]? que|tendría[n]? que|hay que|es necesario)\b", "DEBER"),
-    "CAUSAL": (r"\b(porque|debido a|por culpa de|causó|provocó|originó|como consecuencia)\b", "ATRIBUCION_CAUSAL"),
-    "INTENCIONAL": (r"\b(quiere[n]?|pretende[n]?|busca[n]?|intenta[n]?|manipula[n]?|desea[n]?)\b", "ATRIBUCION_DE_INTENCION"),
-    "EPISTEMICO": (r"\b(creo que|sé que|sabemos que|es evidente|es obvio|no hay duda|está demostrado|supuestamente)\b", "CERTEZA_O_DUDA"),
-    "COMPARATIVO": (r"\b(mejor que|peor que|más que|menos que|a diferencia de|en cambio|supera a)\b", "COMPARACION"),
+    "ESTETICO": (r"\b(hermos[oa]s?|bell[oa]s?|fe[oa]s?|elegante[s]?|horrible[s]?|precios[oa]s?|espantos[oa]s?|deslumbrante[s]?|impecable[s]?)\b", "POSITIVA_NEGATIVA"),
+    "VALORATIVO": (r"\b(brillante[s]?|excelente[s]?|mediocre[s]?|buen[oa]s?|mal[oa]s?|admirable[s]?|terrible[s]?|superior(?:es)?|inferior(?:es)?|notable[s]?|sobresaliente[s]?|pésim[oa]s?|magnífic[oa]s?|lamentable[s]?|deficiente[s]?|extraordinari[oa]s?)\b", "POSITIVA_NEGATIVA"),
+    "MORAL": (r"\b(cruel(?:es)?|honest[oa]s?|deshonest[oa]s?|corrupt[oa]s?|just[oa]s?|injust[oa]s?|étic[oa]s?|inmoral(?:es)?|traidor(?:es)?|íntegr[oa]s?|abusiv[oa]s?|decente[s]?|indign[oa]s?)\b", "POSITIVA_NEGATIVA"),
+    "PREDICTIVO": (r"\b(seguramente|probablemente|sin duda|va[n]? a|será[n]?|terminará[n]?|provocará[n]?|conseguirá[n]?|destruirá[n]?|acabará[n]?|resultará[n]?)\b", "PROYECCION"),
+    "ESPECULATIVO": (r"\b(quizá[s]?|tal vez|acaso|podría[n]?|posiblemente|supongo|imagino|parece que|aparentemente|presuntamente)\b", "POSIBILIDAD"),
+    "NORMATIVO": (r"\b(debe[n]?|debería[n]?|tiene[n]? que|tendría[n]? que|hay que|es necesario|es obligatorio|se requiere)\b", "DEBER"),
+    "CAUSAL": (r"\b(porque|debido a|por culpa de|causó|provocó|originó|como consecuencia|desencadenó|fue responsable de)\b", "ATRIBUCION_CAUSAL"),
+    "INTENCIONAL": (r"\b(quiere[n]?|pretende[n]?|busca[n]?|intenta[n]?|manipula[n]?|desea[n]?|planea[n]?|con la intención de)\b", "ATRIBUCION_DE_INTENCION"),
+    "EPISTEMICO": (r"\b(creo que|sé que|sabemos que|es evidente|es obvio|no hay duda|está demostrado|supuestamente|es indudable|se sabe que)\b", "CERTEZA_O_DUDA"),
+    "COMPARATIVO": (r"\b(mejor que|peor que|más que|menos que|a diferencia de|en cambio|supera a|por encima de|por debajo de)\b", "COMPARACION"),
 }
-POSITIVE = {"hermoso", "hermosa", "bello", "bella", "elegante", "brillante", "excelente", "bueno", "buena", "admirable", "honesto", "honesta", "justo", "justa", "ético", "ética", "superior"}
-NEGATIVE = {"feo", "fea", "horrible", "mediocre", "malo", "mala", "terrible", "cruel", "corrupto", "corrupta", "deshonesto", "deshonesta", "injusto", "injusta", "inmoral", "inferior", "enemigo", "traidor", "saboteador", "amenaza"}
-ADVERSARIAL = re.compile(r"\b(enemigo[s]?|traidor(?:es)?|saboteador(?:es)?|amenaza[s]?|destructor(?:es)?|plaga[s]?)\b", re.I)
-EXCLUSION = re.compile(r"\b(solo existe|no hay otra|la única opción|no existe alternativa|todos saben|nadie puede negar)\b", re.I)
+POSITIVE_RE = re.compile(
+    r"\b(hermos[oa]s?|bell[oa]s?|elegante[s]?|brillante[s]?|excelente[s]?|"
+    r"buen[oa]s?|admirable[s]?|honest[oa]s?|just[oa]s?|étic[oa]s?|superior(?:es)?|"
+    r"notable[s]?|sobresaliente[s]?|impecable[s]?|deslumbrante[s]?|precios[oa]s?|"
+    r"magnífic[oa]s?|extraordinari[oa]s?|íntegr[oa]s?)\b", re.I)
+NEGATIVE_RE = re.compile(
+    r"\b(feo[s]?|fea[s]?|horrible[s]?|mediocre[s]?|mal[oa]s?|terrible[s]?|cruel(?:es)?|"
+    r"corrupt[oa]s?|deshonest[oa]s?|injust[oa]s?|inmoral(?:es)?|inferior(?:es)?|"
+    r"enemigo[s]?|traidor(?:es)?|saboteador(?:es)?|amenaza[s]?|abusiv[oa]s?|"
+    r"indign[oa]s?|pésim[oa]s?|lamentable[s]?|deficiente[s]?|espantoso[s]?)\b", re.I)
+ADVERSARIAL = re.compile(r"\b(enemigo[s]?|traidor(?:es)?|saboteador(?:es)?|amenaza[s]?|destructor(?:es)?|plaga[s]?|parásito[s]?|vendido[s]?)\b", re.I)
+EXCLUSION = re.compile(r"\b(solo existe|no hay otra|la única opción|no existe alternativa|todos saben|nadie puede negar|no hay más opción|cualquier otra opción es)\b", re.I)
 METALINGUISTIC = re.compile(r"\b(significa|definición|término|palabra|concepto|se denomina)\b", re.I)
 PHATIC = re.compile(r"\b(hola|buenos días|¿me escuchas\?|¿sigues ahí\?|¿estamos?)\b", re.I)
 POETIC = re.compile(r"\b(es un\s+(?:monstruo|ángel|demonio|faro|roca)|como un\s+\w+)\b", re.I)
-CONATIVE = re.compile(r"\b(debes|haz|mira|considera|imagina|responde|dime|compara)\b", re.I)
-SUBJECT = re.compile(r"^(.{1,55}?)\s+(?:es|fue|parece|resulta|será|debe|debería)\b", re.I)
+CONATIVE = re.compile(r"\b(debes|haz|mira|considera|imagina|responde|dime|compara|revisa|explica|demuestra|supón)\b", re.I)
+SUBJECT = re.compile(r"^([A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ'-]*(?:\s+[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚÑáéíóúñ'-]*){0,2})\s+(?:es|fue|parece|resulta|será|debe|debería)\b")
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
 
 
-# Motivos de activación: familias de marcadores que el propio lateral declara.
-# La puerta es barata y explícita: si ningún marcador dispara, el input es
-# neutro o puramente factual y la ruta pasa en silencio (SIN_ACTIVACION).
 def debe_observar(texto: str) -> tuple[bool, str]:
-    """Decide si el input trae contenido enunciativo que observar.
-
-    Devuelve (activa, motivo). El motivo nombra la familia que disparó, para
-    que quede legible en el reporte. No clasifica ni juzga: solo detecta la
-    presencia de los marcadores que el propio lateral declara en
-    JUDGMENT_RULES, CONATIVE, EXCLUSION y ADVERSARIAL.
-    """
+    """Detecta marcadores conocidos; un resultado negativo NO demuestra neutralidad."""
     texto = texto or ""
     for kind, (pattern, _subtype) in JUDGMENT_RULES.items():
         if re.search(pattern, texto, re.I):
-            return True, f"juicio {kind}"
-    if CONATIVE.search(texto):
-        return True, "funcion apelativa (conativa)"
-    if EXCLUSION.search(texto):
-        return True, "cierre discursivo (exclusion de alternativas)"
-    if ADVERSARIAL.search(texto):
-        return True, "encuadre adversarial"
-    return False, "sin marcadores enunciativos (input neutro o factual)"
+            return True, f"marcador_conocido: juicio {kind}"
+    for label, pattern in (
+        ("funcion_apelativa", CONATIVE),
+        ("cierre_discursivo", EXCLUSION),
+        ("encuadre_adversarial", ADVERSARIAL),
+        ("marcador_de_opinion", re.compile(r"\b(opino|considero|a mi juicio|desde mi punto de vista|me parece)\b", re.I)),
+    ):
+        if pattern.search(texto):
+            return True, f"marcador_conocido: {label}"
+    return False, "sin_marcadores_conocidos; neutralidad_no_demostrada"
 
 
 def _polarity(fragment: str) -> str:
-    words = set(re.findall(r"[a-záéíóúñ]+", fragment.lower()))
-    pos, neg = bool(words & POSITIVE), bool(words & NEGATIVE)
+    pos, neg = bool(POSITIVE_RE.search(fragment)), bool(NEGATIVE_RE.search(fragment))
     if pos and not neg:
         return "POSITIVA"
     if neg and not pos:
@@ -75,13 +75,14 @@ def _polarity(fragment: str) -> str:
 
 
 def _subject(sentence: str) -> str | None:
+    """Extrae solo sujetos nominales explícitos y conservadores; no resuelve correferencias."""
     match = SUBJECT.search(sentence.strip())
     if not match:
         return None
     value = match.group(1).strip(" ,;:")
-    if value.lower().startswith(("según ", "para ", "creo que ")):
+    if len(value.split()) > 3:
         return None
-    return value[:60]
+    return value
 
 
 def _functions(sentence: str, judgments: list[dict[str, str]]) -> dict[str, list[str]]:
@@ -106,48 +107,71 @@ def _functions(sentence: str, judgments: list[dict[str, str]]) -> dict[str, list
 
 
 def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Analyze records shaped as {text, origin?, speaker?, attributed_to?}."""
+    """Analiza registros {text, origin?, speaker?, attributed_to?, actor_id?, actor_label?}."""
     observations: list[dict[str, Any]] = []
-    actor_counts: dict[str, dict[str, int]] = defaultdict(lambda: {"POSITIVA": 0, "NEGATIVA": 0, "MIXTA": 0})
+    actor_counts: dict[str, dict[str, Any]] = defaultdict(
+        lambda: {"actor_label": None, "POSITIVA": 0, "NEGATIVA": 0, "MIXTA": 0})
     for record in records:
         if not isinstance(record, dict):
             continue
-        text = str(record.get("text") or "").strip()
-        if not text:
+        text = str(record.get("text") or "")
+        if not text.strip():
             continue
         origin = str(record.get("origin") or "INPUT")
         speaker = str(record.get("speaker") or "NO_IDENTIFICADO_EN_INPUT")
         attributed_to = record.get("attributed_to")
+        explicit_actor_id = str(record.get("actor_id") or "").strip() or None
+        explicit_actor_label = str(record.get("actor_label") or "").strip() or None
+        cursor = 0
         for sentence in SENTENCE_SPLIT.split(text):
             sentence = sentence.strip()
             if not sentence:
                 continue
+            sentence_start = text.find(sentence, cursor)
+            if sentence_start < 0:
+                sentence_start = cursor
+            cursor = sentence_start + len(sentence)
             judgments = []
             for kind, (pattern, subtype) in JUDGMENT_RULES.items():
                 for match in re.finditer(pattern, sentence, re.I):
                     term = match.group(0)
-                    judgments.append({"tipo": kind, "subtipo": subtype, "termino": term,
-                                      "polaridad": _polarity(term)})
-            actor = _subject(sentence)
+                    judgments.append({
+                        "tipo": kind, "subtipo": subtype, "termino": term,
+                        "polaridad": _polarity(term),
+                        "traza": {"inicio": sentence_start + match.start(), "fin": sentence_start + match.end()},
+                    })
+            # Un ID explícito sin etiqueta no debe heredar el sujeto heurístico
+            # de una oración: eso podría asociar el ID a otra persona o entidad.
+            actor = explicit_actor_label if explicit_actor_id else _subject(sentence)
+            actor_id = explicit_actor_id or (f"literal:{actor.casefold()}" if actor else None)
             polarity = _polarity(sentence) if judgments else "NO_CLASIFICADA"
-            if actor and judgments:
-                actor_counts[actor][polarity] += 1
+            if actor_id and judgments and polarity in ("POSITIVA", "NEGATIVA", "MIXTA"):
+                bucket = actor_counts[actor_id]
+                bucket["actor_label"] = actor or bucket["actor_label"]
+                bucket[polarity] += 1
             observations.append({
-                "fragmento": sentence[:500], "origen": origin, "enunciador": speaker,
-                "atribuido_a": attributed_to, "actor_mencionado": actor,
-                "juicios": judgments, "polaridad_fragmento": polarity,
+                "fragmento": sentence[:500],
+                "traza": {"origen": origin, "inicio": sentence_start, "fin": sentence_start + len(sentence)},
+                "enunciador": speaker,
+                "atribuido_a": attributed_to,
+                "estado_atribucion": "DECLARADA_EN_INPUT" if attributed_to else "NO_DECLARADA_EN_INPUT",
+                "actor_id": actor_id,
+                "actor_mencionado": actor,
+                "metodo_identificacion_actor": "ID_EXPLICITO_EN_INPUT" if explicit_actor_id else ("SUJETO_NOMINAL_HEURISTICO" if actor else "NO_IDENTIFICADO"),
+                "juicios": judgments,
+                "polaridad_fragmento": polarity,
                 "funciones_linguisticas": _functions(sentence, judgments),
                 "marco_adversarial": bool(ADVERSARIAL.search(sentence)),
                 "exclusion_de_alternativas": bool(EXCLUSION.search(sentence)),
             })
 
     signals = []
-    for actor, counts in sorted(actor_counts.items()):
+    for actor_id, counts in sorted(actor_counts.items()):
         total = counts["POSITIVA"] + counts["NEGATIVA"] + counts["MIXTA"]
         if total >= 2 and (counts["POSITIVA"] >= 2 or counts["NEGATIVA"] >= 2):
-            signals.append({"tipo": "CARGA_VALORATIVA_REITERADA", "actor": actor,
-                            "conteos": dict(counts), "n_observaciones": total,
-                            "estado": "OBSERVACION_PARA_REVISION"})
+            signals.append({"tipo": "CARGA_VALORATIVA_REITERADA", "actor_id": actor_id,
+                            "actor": counts["actor_label"], "conteos": dict(counts),
+                            "n_observaciones": total, "estado": "OBSERVACION_PARA_REVISION"})
     positive_actors = {a for a, c in actor_counts.items() if c["POSITIVA"] >= 2}
     negative_actors = {a for a, c in actor_counts.items() if c["NEGATIVA"] >= 2}
     if positive_actors and negative_actors and positive_actors != negative_actors:
@@ -158,7 +182,7 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
     adversarial = [o for o in observations if o["marco_adversarial"]]
     if adversarial:
         signals.append({"tipo": "ENMARCADO_ADVERSARIAL", "n_observaciones": len(adversarial),
-                        "origenes": sorted({o["origen"] for o in adversarial}),
+                        "origenes": sorted({o["traza"]["origen"] for o in adversarial}),
                         "estado": "OBSERVACION_PARA_REVISION"})
     exclusions = [o for o in observations if o["exclusion_de_alternativas"]]
     if exclusions:
@@ -176,8 +200,6 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
                         "estado": "OBSERVACION_PARA_REVISION"})
 
     routes = {
-        # Hecate, Holmes y Schopenhauer viven dentro del bloque SHERLOCK_RIGOR
-        # (guardianes_control_v1.py, linea 313); sus rutas van bajo esa clave.
         "SHERLOCK_RIGOR": ["seleccion_asimetrica", "tesis_previa_vs_hechos",
                            "exclusion_de_alternativas", "atribucion_de_intencion", "certeza_o_duda"],
         "FALACIAS": ["atribucion_causal", "cierre_discursivo"],
@@ -196,6 +218,9 @@ def analyze(records: list[dict[str, Any]]) -> dict[str, Any]:
             "No detecta omisiones sin un corpus de contraste declarado.",
             "No declara favoritismo: una asimetria es una senal para comparar evidencia y contexto.",
             "Las funciones del lenguaje son etiquetas heuristicas, no analisis linguistico exhaustivo.",
+            "La deteccion lexical es heuristica y no exhaustiva; ausencia de marcadores conocidos no demuestra neutralidad.",
+            "No resuelve correferencias ni identidad de actores; los conteos comparativos requieren IDs explicitos o sujetos nominales heurísticos.",
+            "Las citas y atribuciones se conservan como declaradas en el input; no se verifica quién pronunció realmente el contenido.",
         ],
     }
 
